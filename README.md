@@ -405,3 +405,17 @@ The Java4Shell JVM flag `-XX:-UseBASE64Intrinsics` used by the Java apps is not 
 
 Scott Fredrickson (scott at giantgeek.com)
 
+
+## Jenkins build retention
+
+Build retention is set in the `Jenkinsfile`, not in the Jenkins UI:
+
+```groovy
+options {
+    buildDiscarder(logRotator(numToKeepStr: '3', daysToKeepStr: '7', artifactNumToKeepStr: '3', artifactDaysToKeepStr: '7'))
+}
+```
+
+Jenkins keeps at most the 3 newest builds and deletes any build older than 7 days. Artifacts follow the same limits.
+
+A Declarative Pipeline's `options {}` block overwrites the job's settings on every run. So a "Discard old builds" value changed in the Jenkins UI is reset by the next build. To change retention, edit the `Jenkinsfile` and push. The new value takes effect when that build finishes.

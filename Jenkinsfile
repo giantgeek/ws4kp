@@ -12,7 +12,7 @@ pipeline {
         timestamps()
         timeout(time: 20, unit: 'MINUTES')
         disableConcurrentBuilds()
-        buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '5'))
+        buildDiscarder(logRotator(numToKeepStr: '3', daysToKeepStr: '7', artifactNumToKeepStr: '3', artifactDaysToKeepStr: '7'))
     }
 
     triggers {
